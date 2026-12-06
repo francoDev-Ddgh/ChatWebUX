@@ -43,11 +43,11 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.tooling.preview.Preview
 import com.francodev.chatwebux.ui.theme.ChatWebUXTheme
 
-private val Ink = Color(0xFF05070D)
-private val Panel = Color(0xFF101521)
+private val Ink = Color(0xFFFFFFFF)
+private val Panel = Color(0xFFF5F7FB)
 private val Blue = Color(0xFF087BFF)
-private val Muted = Color(0xFF8994A8)
-private val UserBubble = Color(0xFF17263D)
+private val Muted = Color(0xFF64748B)
+private val UserBubble = Color(0xFFEAF3FF)
 
 private data class ChatMessage(val id: Int, val text: String, val fromUser: Boolean)
 
@@ -62,7 +62,7 @@ fun HomeScreen(modifier: Modifier = Modifier) {
         mutableStateListOf(
             ChatMessage(
                 0,
-                "Hola. Soy **ChatWebUX**.\n\nEscribe un mensaje para comenzar. Puedes usar Markdown, enlaces y bloques de código.",
+                "Nuevo chat. ¿En qué puedo ayudarte?",
                 false
             )
         )
@@ -79,6 +79,8 @@ fun HomeScreen(modifier: Modifier = Modifier) {
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 HeaderButton("☰", "Abrir menú") { drawerOpen = true }
+                Spacer(Modifier.width(10.dp))
+                Text("ChatWebUX", color = Color(0xFF17202D), fontSize = 20.sp, fontWeight = FontWeight.SemiBold)
                 Spacer(Modifier.weight(1f))
                 HeaderButton("+", "Nuevo chat") {
                     messages.clear()
@@ -111,13 +113,11 @@ fun HomeScreen(modifier: Modifier = Modifier) {
                                     .clip(RoundedCornerShape(topStart = 22.dp, topEnd = 22.dp, bottomStart = 22.dp, bottomEnd = 6.dp))
                                     .background(UserBubble)
                                     .padding(horizontal = 16.dp, vertical = 13.dp)
-                            ) { MarkdownContent(message.text, Color(0xFFF2F6FF)) }
+                            ) { MarkdownContent(message.text, Color(0xFF182230)) }
                         }
                     } else {
                         Column(Modifier.fillMaxWidth().padding(end = 2.dp)) {
-                            Text("CHATWEBUX", color = Blue, fontSize = 10.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.8.sp)
-                            Spacer(Modifier.height(9.dp))
-                            MarkdownContent(message.text, Color(0xFFE9EEF8))
+                            MarkdownContent(message.text, Color(0xFF1F2937))
                         }
                     }
                 }
@@ -136,13 +136,13 @@ fun HomeScreen(modifier: Modifier = Modifier) {
                         .heightIn(min = composerHeight)
                         .shadow(if (composerFocused) 22.dp else 8.dp, RoundedCornerShape(28.dp), ambientColor = Blue.copy(alpha = 0.28f), spotColor = Blue.copy(alpha = 0.35f))
                         .clip(RoundedCornerShape(28.dp))
-                        .background(Color(0xFFF9FBFF))
+                        .background(Color.White)
                         .then(
                             if (composerFocused) Modifier.border(
                                 1.dp,
                                 Brush.linearGradient(listOf(Color(0xFF65B5FF), Color.White, Color(0xFF147DFF))),
                                 RoundedCornerShape(28.dp)
-                            ) else Modifier
+                            ) else Modifier.border(1.dp, Color(0xFF9CCBFF), RoundedCornerShape(28.dp))
                         )
                         .padding(horizontal = 16.dp, vertical = 12.dp)
                         .animateContentSize()
@@ -153,13 +153,13 @@ fun HomeScreen(modifier: Modifier = Modifier) {
                         modifier = Modifier.fillMaxWidth().weight(1f, fill = false)
                             .defaultMinSize(minHeight = 24.dp)
                             .onFocusChanged { composerFocused = it.isFocused },
-                        textStyle = MaterialTheme.typography.bodyLarge.copy(color = Color(0xFF101827), fontSize = 16.sp),
+                        textStyle = MaterialTheme.typography.bodyLarge.copy(color = Color(0xFF182230), fontSize = 16.sp),
                         cursorBrush = Brush.verticalGradient(listOf(Blue, Blue)),
                         decorationBox = { inner ->
                             Box {
                                 if (draft.isEmpty()) Text(
                                     "Escribe un mensaje…",
-                                    color = Color(0xFF7C8798),
+                                    color = Color(0xFF687386),
                                     fontSize = 16.sp
                                 )
                                 inner()
@@ -194,7 +194,7 @@ fun HomeScreen(modifier: Modifier = Modifier) {
             enter = fadeIn(),
             exit = fadeOut()
         ) {
-            Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.55f)).clickable { drawerOpen = false }) {
+            Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.26f)).clickable { drawerOpen = false }) {
                 AnimatedVisibility(
                     visible = drawerOpen,
                     enter = slideInHorizontally(initialOffsetX = { -it }) + fadeIn(),
@@ -202,11 +202,11 @@ fun HomeScreen(modifier: Modifier = Modifier) {
                 ) {
                     Column(
                         Modifier.fillMaxHeight().fillMaxWidth(0.78f)
-                            .background(Color(0xFF0C111B))
+                            .background(Color(0xFFF5F7FB))
                             .statusBarsPadding()
                             .padding(18.dp)
                     ) {
-                        Text(" ", color = Color.White)
+                        Text("ChatWebUX", color = Color(0xFF17202D), fontSize = 18.sp, fontWeight = FontWeight.Bold)
                     }
                 }
             }
@@ -220,7 +220,7 @@ private fun HeaderButton(symbol: String, description: String, onClick: () -> Uni
         Modifier.size(42.dp).clip(CircleShape).clickable(onClick = onClick),
         contentAlignment = Alignment.Center
     ) {
-        Text(symbol, color = Color(0xFFE8F0FF), fontSize = if (symbol == "⋮") 27.sp else 23.sp)
+        Text(symbol, color = Color(0xFF273447), fontSize = if (symbol == "⋮") 27.sp else 23.sp)
     }
 }
 
@@ -234,13 +234,13 @@ private fun MarkdownContent(markdown: String, color: Color) {
                 val code = block.substringAfter('\n', block).trimEnd()
                 Column(
                     Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp))
-                        .background(Color(0xFF090E18))
-                        .border(1.dp, Color(0xFF26364E), RoundedCornerShape(14.dp))
+                        .background(Color(0xFFF3F6FA))
+                        .border(1.dp, Color(0xFFD9E2EE), RoundedCornerShape(14.dp))
                         .padding(13.dp)
                 ) {
-                    Text("CÓDIGO", color = Color(0xFF65AFFF), fontSize = 9.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.4.sp)
+                    Text("CÓDIGO", color = Color(0xFF087BFF), fontSize = 9.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.4.sp)
                     Spacer(Modifier.height(8.dp))
-                    Text(code, color = Color(0xFFD7E6FF), fontFamily = FontFamily.Monospace, fontSize = 13.sp, lineHeight = 19.sp)
+                    Text(code, color = Color(0xFF253247), fontFamily = FontFamily.Monospace, fontSize = 13.sp, lineHeight = 19.sp)
                 }
             } else {
                 block.lines().forEach { line ->
@@ -256,12 +256,12 @@ private fun MarkdownContent(markdown: String, color: Color) {
                                     match.groups[1] != null -> {
                                         val url = match.value
                                         pushStringAnnotation("URL", url)
-                                        withStyle(SpanStyle(color = Color(0xFF55A8FF), textDecoration = TextDecoration.Underline, fontWeight = FontWeight.Medium)) { append(url) }
+                                        withStyle(SpanStyle(color = Color(0xFF087BFF), textDecoration = TextDecoration.Underline, fontWeight = FontWeight.Medium)) { append(url) }
                                         pop()
                                     }
                                     match.groups[2] != null -> withStyle(SpanStyle(fontWeight = FontWeight.Bold)) { append(match.groups[2]!!.value) }
                                     match.groups[3] != null -> withStyle(SpanStyle(fontStyle = androidx.compose.ui.text.font.FontStyle.Italic)) { append(match.groups[3]!!.value) }
-                                    match.groups[4] != null -> withStyle(SpanStyle(fontFamily = FontFamily.Monospace, background = Color(0xFF25344A), color = Color(0xFF8EC5FF))) { append(match.groups[4]!!.value) }
+                                    match.groups[4] != null -> withStyle(SpanStyle(fontFamily = FontFamily.Monospace, background = Color(0xFFE8EEF7), color = Color(0xFF1D4ED8))) { append(match.groups[4]!!.value) }
                                 }
                                 cursor = match.range.last + 1
                             }

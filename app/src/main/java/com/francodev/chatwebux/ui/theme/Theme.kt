@@ -22,8 +22,8 @@ private val DarkColors = darkColorScheme(
 
 @Composable
 fun ChatWebUXTheme(
-    darkTheme: Boolean = isSystemInDarkTheme(),
-    dynamicColor: Boolean = true,
+    darkTheme: Boolean = false,
+    dynamicColor: Boolean = false,
     content: @Composable () -> Unit
 ) {
     val context = LocalContext.current
