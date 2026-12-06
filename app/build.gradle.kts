@@ -20,6 +20,16 @@ android {
         compose = true
     }
 
+    signingConfigs {
+        create("release") {
+            storeFile = System.getenv("KEYSTORE_PATH")?.let { file(it) }
+            storeType = "pkcs12"
+            storePassword = System.getenv("KEYSTORE_PASSWORD")
+            keyAlias = System.getenv("KEY_ALIAS")
+            keyPassword = System.getenv("KEY_PASSWORD")
+        }
+    }
+
     buildTypes {
         release {
             // Enable R8 code shrinking, obfuscation and optimization.
@@ -27,6 +37,10 @@ android {
 
             // Remove unused Android resources and use AGP 8.13 optimized shrinking.
             isShrinkResources = true
+
+            if (!System.getenv("KEYSTORE_PASSWORD").isNullOrEmpty()) {
+                signingConfig = signingConfigs.getByName("release")
+            }
 
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
