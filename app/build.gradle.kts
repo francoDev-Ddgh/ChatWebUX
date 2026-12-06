@@ -20,6 +20,21 @@ android {
         compose = true
     }
 
+    buildTypes {
+        release {
+            // Enable R8 code shrinking, obfuscation and optimization.
+            isMinifyEnabled = true
+
+            // Remove unused Android resources and use AGP 8.13 optimized shrinking.
+            isShrinkResources = true
+
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro"
+            )
+        }
+    }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
